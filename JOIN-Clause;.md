@@ -204,3 +204,48 @@ The following SQL Statement will return all employees, and any orders they might
 Note: The RIGHT JOIN keyword returns all records from the right table (Employees), even if there are no matches in the left table (Orders).
 
 ![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/3095675c-3520-4a35-a7a4-2056fbac22a2)
+
+# FULL OUTER JOIN Keyword
+
+The FULL OUTER JOIN keyword returns all records when there is a match in left (table1) or right (table2) table records.
+
+Tip: FULL OUTER JOIN and FULL JOIN are the same.
+
+FULL OUTER JOIN Syntax
+
+    SELECT column_name(s)
+    FROM table1
+    FULL OUTER JOIN table2
+    ON table1.column_name = table2.column_name
+    WHERE condition;
+
+Note: FULL OUTER JOIN can potentially return very large results-sets!
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/201498f8-a23a-4218-8f3d-7057f0dc6591)
+
+
+Database Example: Customers Table and Orders Table
+
+Customers Table
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/794f6116-9669-4a9e-896c-daa9a1dc058c)
+
+
+Orders Table
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/fb4aa8b0-f6ad-40f5-a1bb-c797919cee03)
+
+
+Example: 
+
+    SELECT Customers.CustomerName, Orders.OrderID
+    FROM Customers
+    FULL OUTER JOIN Orders 
+    ON Customers.CustomerID=Orders.CustomerID
+    ORDER BY Customers.CustomerName;
+
+A selection from the result set may look like this:
+
+Note: The FULL OUTER JOIN keyword returns all matching records from both tables whether the other table matches or not. So, if there are rows in "Customers" that do not have matches in "Orders", or if there are rows in "Orders" that do not have matches in "Customers", those rows will be listed as well.
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/ffd0ff22-5c08-4cfb-a8af-e9311ea89b0b)
