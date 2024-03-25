@@ -165,3 +165,77 @@ The following SQL statement lists the number of orders sent by each shipper:
     GROUP BY ShipperName;
 
 ![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/a1c01e25-cbf0-4272-aeb5-9e8044d497e7)
+
+
+SQL HAVING Clause
+
+The HAVING clause was added to SQL because the WHERE keyword cannot be used with aggregate functions.
+
+HAVING Syntax
+
+    SELECT column_name(s)
+    FROM table_name
+    WHERE condition
+    GROUP BY column_name(s)
+    HAVING condition
+    ORDER BY column_name(s);
+
+Database Example: Customers Table
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/38d6e7b6-59c9-44c5-80cb-cbc7d7af799a)
+
+HAVING Examples:
+
+The following SQL statement lists the number of customers in each country. Only include countries with more than 5 customers:
+
+    SELECT COUNT(CustomerID), Country
+    FROM Customers
+    GROUP BY Country
+    HAVING COUNT(CustomerID) > 5;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/e90887ee-f43a-4df3-b255-d852638d5145)
+
+The following SQL statement lists the number of customers in each country, sorted high to low (Only include countries with more than 5 customers):
+
+    SELECT COUNT(CustomerID), Country
+    FROM Customers
+    GROUP BY Country
+    HAVING COUNT(CustomerID) > 5
+    ORDER BY COUNT(CustomerID) DESC;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/872f9719-e1c4-4a7a-b5f8-87c57b868050)
+
+Another Database Example: Orders Table and Employees Table
+
+Orders Table: 
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/6b186e15-d532-4155-a4a0-b626b1b6a2be)
+
+Employees Table: 
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/a69f5349-c5f8-46a1-9e7a-127c51260009)
+
+More HAVING Examples: 
+
+The following SQL statement lists the employees that have registered more than 10 orders: 
+
+    SELECT Employees.LastName, COUNT(Orders.OrderID) AS NumberOfOrders
+    FROM (Orders
+    INNER JOIN Employees ON Orders.EmployeeID = Employees.EmployeeID)
+    GROUP BY LastName
+    HAVING COUNT(Orders.OrderID) > 10;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/8586e3f6-3974-488f-8bf1-702f42d4cc55)
+
+The following SQL statement lists if the employees "Davolio" or Fuller" have registered more than 25 orders: 
+
+Example: 
+
+    SELECT Employees.LastName, COUNT(Orders.OrderID) AS NumberOfOrders
+    FROM Orders
+    INNER JOIN Employees ON Orders.EmployeeID = Employees.EmployeeID
+    WHERE LastName = 'Davolio' OR LastName = 'Fuller'
+    GROUP BY LastName
+    HAVING COUNT(Orders.OrderID) > 25;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/38460d5b-9cd3-491a-9a50-0fbf4e71e16f)
