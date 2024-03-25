@@ -166,3 +166,41 @@ The following SQL statement will select all customers, and any orders they might
 
 
 Note: The LEFT JOIN keyword returns all records from the left table (Customers), even if there are no matches in the right table (Orders).
+
+
+# RIGHT JOIN Keyword:
+
+The RIGHT JOIN keyword returns all records from the right table (table2), and the matching records from the left table (table1). The result is 0 records from the left side, if there is no match.
+
+RIGHT JOIN Syntax
+
+    SELECT column_name(s)
+    FROM table1
+    RIGHT JOIN table2
+    ON table1.column_name = table2.column_name;
+
+Note: In some databases RIGHT JOIN is called RIGHT OUTER JOIN.
+
+Database Example: Orders Table and Employees Table
+
+Orders Table: 
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/20770767-433c-46bc-bb4f-cc4bc8065e41)
+
+Employees Table: 
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/8a416776-2c3b-48f6-b5a9-0c734ba4a4df)
+
+Example: 
+
+The following SQL Statement will return all employees, and any orders they might have placed: 
+
+    SELECT Orders.OrderID, Employees.LastName, Employees.FirstName
+    FROM Orders
+    RIGHT JOIN Employees 
+    ON Orders.EmployeeID = Employees.EmployeeID
+    ORDER BY Orders.OrderID;
+
+Note: The RIGHT JOIN keyword returns all records from the right table (Employees), even if there are no matches in the left table (Orders).
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/3095675c-3520-4a35-a7a4-2056fbac22a2)
