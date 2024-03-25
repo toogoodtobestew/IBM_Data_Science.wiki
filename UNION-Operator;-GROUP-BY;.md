@@ -105,3 +105,63 @@ The following SQL Statement lists all customers and suppliers:
 
 
 Notice the "AS Type" above - it is an alias. [SQL Aliases](https://www.w3schools.com/sql/sql_alias.asp) are used to give a table or a column a temporary name. An alias only exists for the duration of the query. So, here we have created a temporary column named "Type", that list whether the contact person is a "Customer" or a "Supplier".
+
+# SQL GROUP BY Statement
+
+The GROUP BY statement groups rows that have the same values into summary rows, like "find the number of customers in each country".
+
+The GROUP BY statement is often used with aggregate functions (COUNT(), MAX(), MIN(), SUM(), AVG()) to group the result-set by one or more columns.
+
+GROUP BY Syntax
+
+    SELECT column_name(s)
+    FROM table_name
+    WHERE condition
+    GROUP BY column_name(s)
+    ORDER BY column_name(s);
+
+Database Example: Customers
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/f4fe0331-8b4a-4cb4-aae5-de2ec18af842)
+
+Examples: 
+
+The following SQL statement lists the number of customers in each country: 
+
+    SELECT COUNT(CustomerID), Country
+    FROM Customers
+    GROUP BY Country;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/82df6be7-ed45-43d2-95d4-b696ac70d461)
+
+
+The following SQL statement lists the number of customers in each country, sorted high to low: 
+
+    SELECT COUNT(CustomerID), Country
+    FROM Customers
+    GROUP BY Country
+    ORDER BY COUNT(CustomerID) DESC;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/6b5331ce-79b1-45e0-9aad-f290380d0991)
+
+
+Another Database Example: Orders Table and Shippers Table
+
+Orders Table: 
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/689c8b25-e03a-4494-893d-6b6501ed7c79)
+
+Shippers Table: 
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/0567bd9e-9ade-455d-b11d-3c8aacadfa77)
+
+GROUP BY with JOIN Example
+
+The following SQL statement lists the number of orders sent by each shipper:
+
+    SELECT Shippers.ShipperName, COUNT(Orders.OrderID) AS NumberOfOrders FROM Orders
+    LEFT JOIN Shippers 
+    ON Orders.ShipperID = Shippers.ShipperID
+    GROUP BY ShipperName;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/a1c01e25-cbf0-4272-aeb5-9e8044d497e7)
