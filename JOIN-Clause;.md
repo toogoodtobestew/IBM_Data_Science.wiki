@@ -249,3 +249,33 @@ A selection from the result set may look like this:
 Note: The FULL OUTER JOIN keyword returns all matching records from both tables whether the other table matches or not. So, if there are rows in "Customers" that do not have matches in "Orders", or if there are rows in "Orders" that do not have matches in "Customers", those rows will be listed as well.
 
 ![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/ffd0ff22-5c08-4cfb-a8af-e9311ea89b0b)
+
+
+### SQL Self Join
+
+A self join is a regular join, but the table is joined with itself.
+
+Self Join Syntax
+
+    SELECT column_name(s)
+    FROM table1 T1, table1 T2
+    WHERE condition;
+
+T1 and T2 are different table aliases for the same table.
+
+Database Example: Customers Tables
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/1b65543d-5497-49c4-b915-768432ddbda0)
+
+
+Example: 
+
+The following SQL statement matches customers that are from the same city: 
+
+    SELECT A.CustomerName AS CustomerName1, B.CustomerName AS CustomerName2, A.City
+    FROM Customers A, Customers B
+    WHERE A.CustomerID <> B.CustomerID
+    AND A.City = B.City
+    ORDER BY A.City;
+
+![image](https://github.com/toogoodtobestew/IBM_Data_Science/assets/91233939/863cb0e3-cc61-426c-b955-e95c032952c8)
